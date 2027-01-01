@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabelSafe</title>
+  <meta name="description" content="Scan a food product and see who it suits.">
+  <meta name="theme-color" content="#1F6B4A">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" onclick="event.preventDefault(); document.querySelector('#main h1').focus()">Skip to content</a>
+
+  <header class="topbar">
+    <a class="logo" href="#/"><img src="assets/icon.svg" alt="" width="30" height="30">LabelSafe</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav=""><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+      <a href="#/scan" data-nav="scan"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8v8M12 8v8M16 8v8"/></svg>Scan</a>
+      <a href="#/search" data-nav="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>Search</a>
+      <a href="#/history" data-nav="history"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4.5l3 2"/></svg>History</a>
+      <a href="#/about" data-nav="about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></svg>About</a>
+    </nav>
+    <a class="me" id="me" href="#/profiles" title="Profiles"></a>
+  </header>
+
+  <main id="main"></main>
+
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>LabelSafe needs JavaScript to run. Turn it on in your browser settings.</noscript>
+
+  <script src="js/ingredients.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

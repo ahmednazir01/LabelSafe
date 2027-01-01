@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo barcodes | LabelSafe</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sheet">
+  <main>
+    <div class="row no-print"><h1>Demo barcodes</h1><button class="btn" onclick="print()">Print</button></div>
+    <p class="no-print">Print this page or show it on a second screen, then scan a code with LabelSafe.</p>
+    <div id="sheet"></div>
+  </main>
+  <script src="js/products.js"></script>
+  <script>
+    // Draws a standard EAN-13 barcode: each digit becomes seven black or white strips
+    const L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+    const PARITY = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+    const flip = s => s.replace(/./g, b => 1 - b), mirror = s => [...s].reverse().join("");
+    function bars(code) {
+      const left = [...code.slice(1, 7)].map((d, i) => PARITY[code[0]][i] === "L" ? L[d] : mirror(flip(L[d]))).join("");
+      const right = [...code.slice(7)].map(d => flip(L[d])).join("");
+      const strips = "101" + left + "01010" + right + "101";
+      return `<svg viewBox="-11 0 117 50" role="img" aria-label="Barcode ${code}" shape-rendering="crispEdges">${[...strips].map((b, i) => b === "1" ? `<rect x="${i}" width="1" height="50"/>` : "").join("")}</svg>`;
+    }
+    document.getElementById("sheet").innerHTML = PRODUCTS.map(p => `<figure><figcaption>${p.name}</figcaption>${bars(p.code)}<span>${p.code}</span></figure>`).join("");
+  </script>
+</body>
+</html>
