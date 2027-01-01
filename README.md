@@ -2,13 +2,6 @@
 
 A website that checks a food label against the people you shop for. It is plain HTML, CSS and JavaScript: nothing to install or build.
 
-## Open it
-Unzip the folder and double-click `index.html`. Everything works offline.
-
-If the camera is blocked when opened this way, start a small local server in this folder and visit http://localhost:8000:
-
-    python -m http.server 8000
-
 To use the camera on a phone, the site must be on an HTTPS address. The typed barcode, photo and demo products always work.
 
 ## Quick demo
@@ -31,11 +24,6 @@ To use the camera on a phone, the site must be on an HTTPS address. The typed ba
 | `js/screens.js` | One function for each screen |
 | `js/scanner.js` | Camera and photo scanning |
 | `js/app.js` | Saved profiles, moving between screens and buttons |
-
-## Change it
-- **Add a product:** copy a line in `products.js` and give it a new barcode. Allergens, diets and score are worked out from its ingredients.
-- **Add an ingredient:** add a line to `ingredients.js`.
-- **Change a colour:** edit the list at the top of `style.css`.
 
 ## About the data
 Brands are invented and all values are samples. The barcodes start with 2, a range kept for in-store use, so they should not match real packs. Do not use LabelSafe for real food choices.
